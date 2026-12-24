@@ -6,6 +6,13 @@ for (const [width,height] of [[1440,900],[390,844],[320,640],[768,1024],[1280,72
  const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
  p.on('pageerror',err=>{throw err});
  p.setDefaultTimeout(5000); await p.goto('http://127.0.0.1:8109');
+ assert.equal(await p.getAttribute('html','data-theme'),'gray');
+ assert.equal(await p.getAttribute('#theme','aria-pressed'),'true');
+ assert(await p.isVisible('#theme .sun'));
+ await p.click('#theme');await p.reload();
+ assert.equal(await p.getAttribute('html','data-theme'),'sky');
+ assert.equal(await p.getAttribute('#theme','aria-pressed'),'false');
+ assert(await p.isVisible('#theme .moon'));
  await p.evaluate(()=>document.fonts.ready);
  for(const lang of ['en','ar']){
   if(lang==='ar')await p.click('.lang');

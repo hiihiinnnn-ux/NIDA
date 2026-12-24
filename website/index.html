@@ -1,16 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="gray">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hey Nida — A little voice assistant for Windows</title>
 <meta name="description" content="Meet Nida, a little desktop voice assistant by EL.ai. Try opening apps and starting timers in an interactive demo.">
-<meta name="theme-color" content="#d5ecff">
+<meta name="theme-color" content="#d8d9df">
 <meta property="og:image" content="https://nida.elsai.space/nida.png?v=3">
 <link rel="icon" href="nida.png?v=3">
 <script>
 try {
-  if (localStorage.getItem('nida-theme') === 'gray') document.documentElement.dataset.theme = 'gray';
+  if (localStorage.getItem('nida-theme') === 'sky') {
+    document.documentElement.dataset.theme = 'sky';
+    document.querySelector('meta[name="theme-color"]').content = '#d5ecff';
+  }
 } catch {}
 </script>
 <link rel="stylesheet" href="site.css?v=4">
@@ -36,7 +39,7 @@ try {
 <a href="#home" class="brand" dir="ltr"><span class="mini" aria-hidden="true"><span class="eyes"><i></i><i></i></span></span>Nida</a>
 <nav><a href="#demo" data-ar="جرّبها">Playground</a><a href="#faq" data-ar="الأسئلة">FAQ</a><a href="https://github.com/hiihiinnnn-ux/NIDA" dir="ltr">GitHub <svg class="line arrow" aria-hidden="true"><use href="#out"/></svg></a></nav>
 <div class="controls">
-<button id="theme" aria-label="Gray background" aria-pressed="false">
+<button id="theme" aria-label="Gray background" aria-pressed="true">
 <svg class="line moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.4A9 9 0 0 1 9.6 3.2a9.1 9.1 0 1 0 11.2 11.2Z"/><path d="M17.5 2v6M14.5 5h6"/></svg>
 <svg class="line sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>
 </button><button class="lang" lang="ar">العربية</button><a class="pill dark small" href="#windows"><span data-ar="حمّل نداء">Get Nida</span><svg viewBox="0 0 24 24"><path d="M12 3v16m-6-6 6 6 6-6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
