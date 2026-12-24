@@ -1,4 +1,4 @@
-<p align="center"><img src="website/nida.png" width="96" alt="Nida"></p>
+<p align="center"><img src="website/nida.png?v=3" width="96" alt="Nida"></p>
 
 # Hey Nida
 
