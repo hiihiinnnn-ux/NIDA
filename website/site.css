@@ -66,3 +66,10 @@ small{font-size:13px}.block{padding:65px 17px}.screen{height:330px;border-radius
 summary{font-size:18px}footer{font-size:13px}.note{left:-23%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+.portrait{width:clamp(184px,26svh,285px);margin:18px auto 10px}
+.hello{right:-18%}.note{left:-35%}.star.a{left:-8%}.star.b{right:-28%}
+.brand img{width:36px;height:36px;margin-inline-end:4px}
+#pet img{aspect-ratio:1;object-fit:contain}
+.island img{width:31px;height:31px}
+#windows img{width:120px}
+@media(max-width:850px){.portrait{width:min(47vw,26svh)}.brand img{width:31px;height:31px}}

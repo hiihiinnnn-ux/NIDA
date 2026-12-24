@@ -48,7 +48,7 @@ jobs:
           if-no-files-found: error
   preview:
     needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && github.event.head_commit.message == 'Package Windows preview v0.1.0-preview.1'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && github.event.head_commit.message == 'Package Windows preview v0.1.0-preview.2'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -63,6 +63,6 @@ jobs:
       - run: |
           cd out
           sha256sum -c SHA256SUMS.txt
-          gh release create v0.1.0-preview.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Hey Nida · Windows preview 0.1.0" --notes-file ../windows/preview.md Nida.exe NidaSetup.exe SHA256SUMS.txt
+          gh release create v0.1.0-preview.2 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Hey Nida · Windows preview 0.1.0" --notes-file ../windows/preview.md Nida.exe NidaSetup.exe SHA256SUMS.txt
         env:
           GH_TOKEN: ${{ github.token }}

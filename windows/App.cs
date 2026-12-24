@@ -74,7 +74,7 @@ namespace Nida
                 art.StreamSource = stream; art.EndInit(); art.Freeze();
             }
             Icon = art;
-            row.Children.Add(new Image { Source = art, Width = 45, Height = 45 });
+            row.Children.Add(new Image { Source = art, Width = 39, Height = 39, Margin = new Thickness(3) });
             var quit = KeyButton("\uE8BB", "Quit Nida and cancel timers");
             foreach (var button in new[]{ quit,fold,mic }) {
                 DockPanel.SetDock(button, Dock.Right); row.Children.Add(button);
