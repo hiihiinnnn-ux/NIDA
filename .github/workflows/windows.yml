@@ -1,0 +1,28 @@
+name: Windows
+on:
+  push:
+    paths: ['windows/**', 'website/nida.png', '.github/workflows/windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: dotnet build windows/Nida.csproj -c Release -o out
+      - name: Check the command grammar and construct the WPF window
+        run: |
+          $p = Start-Process .\out\Nida.exe -ArgumentList '--self-test' -PassThru
+          if (-not $p.WaitForExit(30000)) { $p.Kill(); throw 'Test timeout' }
+          if ($p.ExitCode -ne 0) {
+            if (Test-Path test-error.txt) { Get-Content test-error.txt }
+            throw "Test failed with exit code $($p.ExitCode)"
+          }
+          Get-FileHash out/Nida.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nida-Windows
+          path: out/Nida.exe
+          if-no-files-found: error

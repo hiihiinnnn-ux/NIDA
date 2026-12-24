@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <ApplicationIcon>Nida.ico</ApplicationIcon>
+    <Version>0.1.0</Version>
+    <Authors>Ali Raed Hadi</Authors>
+    <Product>Hey Nida</Product>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Speech" />
+    <EmbeddedResource Include="../website/nida.png" LogicalName="Nida.png" />
+  </ItemGroup>
+</Project>
