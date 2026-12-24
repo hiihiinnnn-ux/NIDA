@@ -25,7 +25,7 @@ Drag the title to move the window. Collapse it to keep the timer visible. One ti
 
 ## Privacy and scope
 
-Nida uses a local Windows speech grammar and a fixed set of actions. It does not run arbitrary shell commands, record the screen, save voice clips or send commands to a server. The website playground simulates commands in your browser and stores only the selected language. EL.ai cloud chat and a native EL-OS edition are separate future work.
+Nida uses a local Windows speech grammar and a fixed set of actions. It does not run arbitrary shell commands, record the screen, save voice clips or send commands to a server. The website playground simulates commands in your browser and stores only your language and background preferences in your browser. EL.ai cloud chat and a native EL-OS edition are separate future work.
 
 ## Development
 

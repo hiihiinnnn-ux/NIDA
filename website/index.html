@@ -8,22 +8,42 @@
 <meta name="theme-color" content="#d5ecff">
 <meta property="og:image" content="https://nida.elsai.space/nida.png?v=3">
 <link rel="icon" href="nida.png?v=3">
-<link rel="stylesheet" href="site.css?v=3">
-<script defer src="site.js?v=2"></script>
+<script>
+try {
+  if (localStorage.getItem('nida-theme') === 'gray') document.documentElement.dataset.theme = 'gray';
+} catch {}
+</script>
+<link rel="stylesheet" href="site.css?v=4">
+<script defer src="site.js?v=4"></script>
 </head>
-<body>
+<body id="home">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <symbol id="win" viewBox="0 0 20 20"><path fill="currentColor" d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></symbol>
 <symbol id="spark" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0C23 16 24 17 40 20Q23 22 20 40Q17 23 0 20Q17 17 20 0"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4q0-2 2-1l12 7.5q2 1.5 0 3L9 21q-2 1-2-1z"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M4 19C10 18 15 13 19 5M9 5Q15 3 20 4Q21 9 20 15"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 21Q11 14 12 4M5 11Q8 7 12 3Q17 7 19 11"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v6h6"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="folder" viewBox="0 0 40 40"><path fill="#ffcd55" d="M2 10a4 4 0 0 1 4-4h9l5 5h14a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><rect x="5" y="14" width="30" height="14" fill="white" rx="2"/><path fill="#62bafa" d="M1 18h38l-1 13q0 4-4 4H6q-4 0-4-4z"/><path d="M13 22h14v3H13z" fill="#186ace"/></symbol>
+<symbol id="notebook" viewBox="0 0 40 40"><rect fill="#4da5f4" x="5" y="4" width="30" height="34" rx="5"/><rect fill="#fff" x="8" y="8" width="24" height="26" rx="3"/><path d="M13 3v6m7-6v6m7-6v6M13 16h14m-14 6h14m-14 6h8" fill="none" stroke="#3676ca" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="math" viewBox="0 0 40 40"><rect fill="#46567c" x="5" y="2" width="30" height="36" rx="6"/><rect fill="#c3eaff" x="10" y="7" width="20" height="8" rx="2"/><path stroke="white" d="M12 21h.1m7.9 0h.1m-8.1 8h.1m7.9 0h.1" stroke-linecap="round" stroke-width="5"/><path stroke="#70caff" d="M28 21v8" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="watch" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#64aaff"/><circle cx="20" cy="20" r="14" fill="white"/><path d="M20 10v10l7 4" stroke="#2c4778" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="stopwatch" viewBox="0 0 40 40"><path d="M16 3h8m-4 0v6m10 4 4-5" stroke="#516d9e" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="23" r="15" fill="#8f93ed"/><path fill="#fdfbff" d="M20 12v11l10 4A11 11 0 1 1 20 12"/></symbol>
 </svg>
-<main>
-<section class="sky" id="home">
+<div class="topbar">
 <header>
-<a href="#home" class="brand" dir="ltr"><img src="nida.png?v=3" alt="" width="46" height="46">Nida</a>
-<nav><a href="#demo" data-ar="جرّبها">Playground</a><a href="#faq" data-ar="الأسئلة">FAQ</a><a href="https://github.com/hiihiinnnn-ux/NIDA" dir="ltr">GitHub ↗</a></nav>
-<div class="controls"><button class="lang" lang="ar">العربية</button><a class="pill dark small" href="#windows"><span data-ar="حمّل نداء">Get Nida</span><svg viewBox="0 0 24 24"><path d="M12 3v16m-6-6 6 6 6-6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<a href="#home" class="brand" dir="ltr"><span class="mini" aria-hidden="true"><span class="eyes"><i></i><i></i></span></span>Nida</a>
+<nav><a href="#demo" data-ar="جرّبها">Playground</a><a href="#faq" data-ar="الأسئلة">FAQ</a><a href="https://github.com/hiihiinnnn-ux/NIDA" dir="ltr">GitHub <svg class="line arrow" aria-hidden="true"><use href="#out"/></svg></a></nav>
+<div class="controls">
+<button id="theme" aria-label="Gray background" aria-pressed="false">
+<svg class="line moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.4A9 9 0 0 1 9.6 3.2a9.1 9.1 0 1 0 11.2 11.2Z"/><path d="M17.5 2v6M14.5 5h6"/></svg>
+<svg class="line sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>
+</button><button class="lang" lang="ar">العربية</button><a class="pill dark small" href="#windows"><span data-ar="حمّل نداء">Get Nida</span><svg viewBox="0 0 24 24"><path d="M12 3v16m-6-6 6 6 6-6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </header>
+</div>
+<main>
+<section class="sky">
 <div class="intro">
 <div class="portrait">
 <svg class="note doodle" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-13 45 54)" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"><path d="M29 67V26L80 19V60M30 38L80 31"/><g fill="currentColor"><ellipse cx="19" cy="69" rx="10" ry="7"/><ellipse cx="70" cy="62" rx="10" ry="7"/></g></g></svg>
@@ -37,6 +57,45 @@
 <div class="actions"><a href="#windows" class="pill dark"><svg><use href="#win"/></svg><span data-ar="نسخة ويندوز">Get for Windows</span></a><a href="#demo" class="pill light"><svg><use href="#play"/></svg><span data-ar="جرّب نداء">Try the demo</span></a></div>
 <small dir="ltr">Windows 10 &amp; 11 <b>·</b> <span data-ar="نسخة أولية">Early preview</span></small>
 </div>
+</section>
+<section class="showcase" aria-label="Nida in action">
+<div class="ribbon">
+<div class="track"><ul>
+<li><svg><use href="#notebook"/></svg><span data-ar="المفكرة">Notepad</span></li>
+<li><svg><use href="#math"/></svg><span data-ar="الحاسبة">Calculator</span></li>
+<li><svg><use href="#folder"/></svg><span data-ar="مستكشف الملفات">File Explorer</span></li>
+<li><svg><use href="#watch"/></svg><span data-ar="الساعة">Clock</span></li>
+<li><svg><use href="#stopwatch"/></svg><span data-ar="المؤقّت">Timer</span></li>
+</ul></div>
+<button id="motion" aria-label="Pause scrolling" aria-pressed="false"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><use href="#play"/></svg></button>
+</div>
+<div class="scenes">
+<article class="scene" id="files">
+<h2 data-ar="افتح ملفاتك">Open files</h2>
+<div class="stage" role="img">
+<div class="folders result">
+<div class="bar"><i></i><i></i><i></i><strong data-ar="مستكشف الملفات">File Explorer</strong></div>
+<div class="items">
+<span><svg><use href="#folder"/></svg><span data-ar="المستندات">Docs</span></span>
+<span><svg><use href="#folder"/></svg><span data-ar="الصور">Photos</span></span>
+<span><svg><use href="#folder"/></svg><span data-ar="الموسيقى">Music</span></span>
+</div></div></div></article>
+<article class="scene" id="local">
+<h2 data-ar="شوف الساعة">Check the time</h2>
+<div class="stage" role="img">
+<div class="result dial"><div class="face" aria-hidden="true"><i></i><i></i></div><time dir="ltr"></time></div>
+</div></article>
+<article class="scene" id="countdown">
+<h2 data-ar="اضبط مؤقّت">Set a timer</h2>
+<div class="stage" role="img">
+<div class="result ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="54" pathLength="100"/></svg><b dir="ltr">00:10</b></div>
+</div></article>
+</div>
+<template id="command">
+<div class="command" aria-hidden="true"><img src="nida.png?v=3" alt=""><span></span>
+<div class="wave"><i></i><i></i><i></i><i></i><i></i></div><svg class="line"><use href="#tick"/></svg></div>
+<button class="replay"><svg class="line" aria-hidden="true"><use href="#again"/></svg></button>
+</template>
 </section>
 <section id="demo" class="block">
 <div class="kicker" data-ar="جرّبها هنا">Playground</div>
@@ -73,5 +132,5 @@
 <p class="hint" data-ar="بعد التنصيب اضغط Ctrl + Alt + N لأمر صوتي إنكليزي واحد، أو اكتب «افتحي الحاسبة» واضغط Enter.">After setup, press Ctrl + Alt + N and say “Hey Nida, open Notepad.” Or type a command and press Enter.</p>
 </section>
 </main>
-<footer><span dir="ltr">Nida by <a href="https://elsai.space">EL.ai</a></span><a href="#home" data-ar="للأعلى ↑">Back to top ↑</a><a href="https://github.com/hiihiinnnn-ux/NIDA">GitHub ↗</a></footer>
+<footer><span dir="ltr">Nida by <a href="https://elsai.space">EL.ai</a></span><a href="#home"><span data-ar="للأعلى">Back to top</span> <svg class="line arrow" aria-hidden="true"><use href="#up"/></svg></a><a href="https://github.com/hiihiinnnn-ux/NIDA" dir="ltr">GitHub <svg class="line arrow" aria-hidden="true"><use href="#out"/></svg></a></footer>
 </body></html>
