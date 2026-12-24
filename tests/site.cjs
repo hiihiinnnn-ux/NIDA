@@ -16,6 +16,7 @@ for (const [width,height] of [[1440,900],[390,844],[320,640],[768,1024],[1280,72
   await p.click('.options button:nth-child(3)');assert(await p.isVisible('#calc'));
   await p.click('.options button:nth-child(1)');await p.fill('#pad','hello');
   await p.click('summary');await p.click('a[href="#windows"]');assert(p.url().endsWith('#windows'));
+  assert((await p.getAttribute("#download","href")).endsWith("/NidaSetup.exe"));assert(await p.isVisible("#download"));
   await p.click('footer a[href="#home"]');
  }
  console.log(width,'pass');await p.close();

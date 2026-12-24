@@ -73,3 +73,6 @@ summary{font-size:18px}footer{font-size:13px}.note{left:-23%}
 .island img{width:31px;height:31px}
 #windows img{width:120px}
 @media(max-width:850px){.portrait{width:min(47vw,26svh)}.brand img{width:31px;height:31px}}
+.downloads{margin:25px auto;display:flex;align-items:center;justify-content:center;gap:12px 22px;flex-wrap:wrap;font-size:15px}
+.downloads a{text-decoration:underline;text-decoration-color:#87a4ce;text-underline-offset:4px}
+#windows .hint{font-size:16px;margin-bottom:10px}
