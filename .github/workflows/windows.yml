@@ -21,8 +21,48 @@ jobs:
             throw "Test failed with exit code $($p.ExitCode)"
           }
           Get-FileHash out/Nida.exe
+      - name: Package and smoke-test a per-user installation
+        run: |
+          $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $compiler)) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup installation failed' }
+          }
+          & $compiler windows\Setup.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Packaging failed' }
+          $dest = Join-Path $env:RUNNER_TEMP 'NidaTest'
+          $setup = Start-Process .\out\NidaSetup.exe -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$dest`"" -PassThru -Wait
+          if ($setup.ExitCode -ne 0) { throw 'Installation failed' }
+          if ((Get-FileHash "$dest\Nida.exe").Hash -ne (Get-FileHash out/Nida.exe).Hash) { throw 'Installed file mismatch' }
+          $test = Start-Process "$dest\Nida.exe" -ArgumentList '--self-test' -PassThru -Wait
+          if ($test.ExitCode -ne 0) { throw 'Installed app failed' }
+          $remove = Start-Process "$dest\unins000.exe" -ArgumentList '/VERYSILENT /NORESTART' -PassThru -Wait
+          if ($remove.ExitCode -ne 0 -or (Test-Path "$dest\Nida.exe")) { throw 'Uninstall failed' }
+          Get-FileHash out/*.exe | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Tee-Object -FilePath out/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: Nida-Windows
-          path: out/Nida.exe
+          path: |
+            out/*.exe
+            out/SHA256SUMS.txt
           if-no-files-found: error
+  preview:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && github.event.head_commit.message == 'Package Windows preview v0.1.0-preview.1'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nida-Windows
+          path: out
+      - run: |
+          cd out
+          sha256sum -c SHA256SUMS.txt
+          gh release create v0.1.0-preview.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Hey Nida · Windows preview 0.1.0" --notes-file ../windows/preview.md Nida.exe NidaSetup.exe SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}

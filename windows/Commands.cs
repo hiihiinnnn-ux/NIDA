@@ -28,8 +28,8 @@ namespace Nida
 
         private static readonly Dictionary<string, int> Durations = new Dictionary<string, int>
         {
-            ["ten seconds"] = 10, ["one minute"] = 60, ["five minutes"] = 300,
-            ["ten minutes"] = 600, ["twenty five minutes"] = 1500, ["thirty minutes"] = 1800
+            ["ten second"] = 10, ["one minute"] = 60, ["five minute"] = 300,
+            ["ten minute"] = 600, ["twenty five minute"] = 1500, ["thirty minute"] = 1800
         };
 
         public static string[] SpeechPhrases()

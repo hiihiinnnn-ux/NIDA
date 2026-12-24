@@ -18,7 +18,7 @@ namespace Nida
                 Expect("افتحي الحاسبة",ActionKind.Calculator);
                 Expect("يا نداء، افتح المفكرة",ActionKind.Notepad);
                 Expect("مؤقت ٥ دقايق",ActionKind.Timer,300);
-                Expect("Start a ten seconds timer",ActionKind.Timer,10);
+                Expect("Start a ten second timer",ActionKind.Timer,10);
                 Expect("timer 60 minutes",ActionKind.Timer,3600);
                 Expect("timer 61 minutes",ActionKind.Unknown);
                 Expect("timer 0 seconds",ActionKind.Unknown);
