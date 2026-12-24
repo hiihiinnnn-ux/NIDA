@@ -1,0 +1,23 @@
+name: Website
+on:
+  push:
+    paths: ['website/**', 'tests/site.cjs', '.github/workflows/site.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --ignore-scripts playwright-core@1.56.1
+      - run: |
+          python3 -m http.server 8109 --bind 127.0.0.1 -d website &
+          node tests/site.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: n*.png
+          retention-days: 5
