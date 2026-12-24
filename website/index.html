@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hey Nida — A little voice assistant for Windows</title>
+<meta name="description" content="Meet Nida, a little desktop voice assistant by EL.ai. Try opening apps and starting timers in an interactive demo.">
+<meta name="theme-color" content="#d5ecff">
+<meta property="og:image" content="https://nida.elsai.space/nida.png">
+<link rel="icon" href="nida.png">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="win" viewBox="0 0 20 20"><path fill="currentColor" d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></symbol>
+<symbol id="spark" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0C23 16 24 17 40 20Q23 22 20 40Q17 23 0 20Q17 17 20 0"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4q0-2 2-1l12 7.5q2 1.5 0 3L9 21q-2 1-2-1z"/></symbol>
+</svg>
+<main>
+<section class="sky" id="home">
+<header>
+<a href="#home" class="brand" dir="ltr"><img src="nida.png" alt="" width="46" height="46">Nida</a>
+<nav><a href="#demo" data-ar="جرّبها">Playground</a><a href="#faq" data-ar="الأسئلة">FAQ</a><a href="https://github.com/hiihiinnnn-ux/NIDA" dir="ltr">GitHub ↗</a></nav>
+<div class="controls"><button class="lang" lang="ar">العربية</button><a class="pill dark small" href="#windows"><span data-ar="حمّل نداء">Get Nida</span><svg viewBox="0 0 24 24"><path d="M12 3v16m-6-6 6 6 6-6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</header>
+<div class="intro">
+<div class="portrait">
+<svg class="note doodle" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-13 45 54)" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"><path d="M29 67V26L80 19V60M30 38L80 31"/><g fill="currentColor"><ellipse cx="19" cy="69" rx="10" ry="7"/><ellipse cx="70" cy="62" rx="10" ry="7"/></g></g></svg>
+<svg class="star a"><use href="#spark"/></svg><svg class="star b"><use href="#spark"/></svg><svg class="star c"><use href="#spark"/></svg>
+<svg class="hello doodle" viewBox="0 0 82 80" aria-hidden="true"><path d="M12 33Q13 22 20 8M30 42Q41 28 57 21M39 61Q58 56 73 59" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+<button id="pet" aria-label="Say hello to Nida"><img src="nida.webp" alt="Nida" fetchpriority="high"></button>
+<output id="reply" aria-live="polite" hidden></output>
+</div>
+<h1 dir="ltr">Hey <span>Nida</span><svg viewBox="0 0 60 56" aria-hidden="true"><path d="M19 49C10 34-1 16 9 10Q22 2 26 25C40-8 64 6 48 25Q39 37 19 49Z" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/></svg></h1>
+<p class="lead" data-ar="مساعدتك الصوتية الصغيرة على ويندوز. افتح تطبيق أو اضبط مؤقّت وإنت بمكانك.">Your little voice assistant for Windows.<br>Open apps and set timers without losing your flow.</p>
+<div class="actions"><a href="#windows" class="pill dark"><svg><use href="#win"/></svg><span data-ar="نسخة ويندوز">Get for Windows</span></a><a href="#demo" class="pill light"><svg><use href="#play"/></svg><span data-ar="جرّب نداء">Try the demo</span></a></div>
+<small dir="ltr">Windows 10 &amp; 11 <b>·</b> <span data-ar="نسخة أولية">Early preview</span></small>
+</div>
+</section>
+<section id="demo" class="block">
+<div class="kicker" data-ar="جرّبها هنا">Playground</div>
+<h2 data-ar="شنو تحب أسوّيلك؟">What can I do for you?</h2>
+<p data-ar="اختار أمر وشوف شلون يشتغل. التجربة داخل الصفحة وما تحتاج مايك.">Pick a command to see it in action. This demo stays in the browser and uses no mic.</p>
+<div class="screen">
+<div class="island" dir="ltr"><img src="nida.png" alt=""><span id="status" aria-live="polite">Ready</span><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+<div id="window" dir="ltr">
+<div class="bar"><i></i><i></i><i></i><strong id="title">Notepad</strong></div>
+<textarea id="pad" aria-label="Demo notepad" dir="auto" spellcheck="false"></textarea>
+<div id="clock" hidden><output id="time">00:10</output><button id="restart" data-ar="إعادة">Restart</button></div>
+<div id="calc" hidden><output>24 × 7</output><b>168</b></div>
+</div>
+</div>
+<div class="options"><button data-ar="افتحي المفكرة" aria-pressed="true">Open Notepad</button><button data-ar="مؤقت عشر ثواني" aria-pressed="false">Start a 10-second timer</button><button data-ar="افتحي الحاسبة" aria-pressed="false">Open Calculator</button></div>
+</section>
+<section class="block faq" id="faq">
+<h2 data-ar="يمكن ببالك سؤال">A few little questions</h2>
+<details><summary data-ar="نداء تسمعني طول الوقت؟">Is Nida always listening?</summary><p data-ar="لا. بالويندوز تضغط زر المايك أو Ctrl + Alt + N حتى تسمع أمر واحد. بعدها ينطفي المايك.">No. Click the mic or press Ctrl + Alt + N for one command. Nida turns the microphone off after the request or a timeout.</p></details>
+<details><summary data-ar="شنو اللغات المتاحة؟">Which languages can I use?</summary><p data-ar="تگدر تكتب الأوامر بالعراقي والإنكليزي. الصوت بهالنسخة يحتاج محرّك تعرّف إنكليزي مثبّت على ويندوز.">Type in English or Iraqi Arabic. Voice commands in this preview need an installed English Windows speech recognizer.</p></details>
+<details><summary data-ar="أحتاج إنترنت؟">Do I need an internet connection?</summary><p data-ar="الأوامر تشتغل على جهازك بعد تثبيت محرّك الصوت. نداء ما ترفع صوتك ولا تلتقط صور لشاشتك.">App launches and timers work locally after speech setup. Nida uses Windows speech recognition on your computer and doesn't upload recordings or capture your screen.</p></details>
+<details><summary data-ar="أكو نسخة لأنظمة ثانية؟">What about other desktops?</summary><p data-ar="بدأنا على ويندوز. نخطط لنسخة مدمجة بنظام EL-OS لاحقاً.">Windows comes first. A native edition for EL-OS is on our roadmap.</p></details>
+</section>
+<section id="windows" class="block">
+<img loading="lazy" src="nida.webp" alt="">
+<h2 data-ar="نداء على سطح مكتبك">Make room for Nida</h2>
+<p id="build" data-ar="نسخة ويندوز الأولى قيد التطوير. تابع تقدّمها على گت هب.">Our first Windows build is in development. Follow along on GitHub.</p>
+<a id="download" class="pill dark" href="https://github.com/hiihiinnnn-ux/NIDA"><svg><use href="#win"/></svg><span data-ar="شوف المشروع">View project</span></a>
+</section>
+</main>
+<footer><span dir="ltr">Nida by <a href="https://elsai.space">EL.ai</a></span><a href="#home" data-ar="للأعلى ↑">Back to top ↑</a><a href="https://github.com/hiihiinnnn-ux/NIDA">GitHub ↗</a></footer>
+</body></html>
