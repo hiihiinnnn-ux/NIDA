@@ -115,3 +115,55 @@ try {
     if ((Test-Path $exe) -or (Test-Path $shortcut)) { throw 'Uninstall incomplete' }
     Write-Host 'PASS uninstall'
 }
+
+# A hosted runner normally has no audio input. Test the same speech path with
+# WAV input in a separate, disposable build. Never package this test build.
+$info = $recognizers | Where-Object { $_.Culture.TwoLetterISOLanguageName -eq 'en' } | Select-Object -First 1
+if (!$info) { throw 'No English desktop recognizer available' }
+Write-Host "Recognizer $($info.Description)"
+$probe = [System.Speech.Recognition.SpeechRecognitionEngine]::new($info)
+try {
+    $probe.SetInputToDefaultAudioDevice()
+    Write-Host 'Default input device available'
+} catch {
+    Write-Host "Default input probe failed = $($_.Exception.GetBaseException().Message)"
+} finally { $probe.Dispose() }
+
+$source = Join-Path $env:GITHUB_WORKSPACE 'windows'
+Copy-Item $source .\windows -Recurse
+New-Item -ItemType Directory -Path .\website | Out-Null
+Copy-Item "$env:GITHUB_WORKSPACE\website\nida.png" .\website\
+$code = Get-Content .\windows\App.cs -Raw -Encoding UTF8
+if (!$code.Contains('engine.SetInputToDefaultAudioDevice();')) { throw 'Unexpected speech implementation' }
+$code = $code.Replace('engine.SetInputToDefaultAudioDevice();','engine.SetInputToWaveFile("command.wav");')
+$code = $code.Replace('var result = !cancelled', 'File.AppendAllText("speech-log.txt", args.Error != null ? args.Error.Message : (args.Result == null ? "No recognized words" : args.Result.Text + " confidence " + args.Result.Confidence) + Environment.NewLine); var result = !cancelled')
+Set-Content -Encoding UTF8 .\windows\App.cs -Value $code
+dotnet build .\windows\Nida.csproj -c Release -o .\wav-test
+if ($LASTEXITCODE) { throw 'Could not build WAV test harness' }
+$app = Start-Process "$work\wav-test\Nida.exe" -WorkingDirectory $work -PassThru
+try {
+    Wait-Until 'audio test window launch' { $app.Refresh(); $app.MainWindowHandle -ne [IntPtr]::Zero }
+    $window = [System.Windows.Automation.AutomationElement]::FromHandle($app.MainWindowHandle)
+    Wait-Until 'audio test ready' { Find-Control 'Listen once' }
+    foreach ($sample in @(
+        @{Phrase='Open Notepad'; Result='Opening Notepad'},
+        @{Phrase='Hey Nida, open calculator'; Result='Opening Calculator'},
+        @{Phrase='Start a one minute timer'; Result='Timer started'}
+    )) {
+        $voice = [System.Speech.Synthesis.SpeechSynthesizer]::new()
+        try {
+            $voice.SetOutputToWaveFile("$work\command.wav")
+            $prompt = [System.Speech.Synthesis.PromptBuilder]::new()
+            $prompt.AppendBreak([TimeSpan]::FromMilliseconds(350))
+            $prompt.AppendText($sample.Phrase)
+            $prompt.AppendBreak([TimeSpan]::FromSeconds(1))
+            $voice.Speak($prompt)
+        } finally { $voice.Dispose() }
+        Write-Host "Generated WAV for $($sample.Phrase)"
+        Click-Button 'Listen once'
+        Wait-Until "audio command $($sample.Phrase)" { (Read-Labels) -match $sample.Result }
+    }
+} finally {
+    if (Test-Path speech-log.txt) { Get-Content speech-log.txt }
+    if (!$app.HasExited) { $app.Kill(); $app.WaitForExit() }
+}
